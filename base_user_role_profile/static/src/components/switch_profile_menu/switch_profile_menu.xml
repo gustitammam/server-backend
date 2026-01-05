@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright 2023 ACSONE SA/NV
+    License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+-->
+<templates xml:space="preserve">
+    <t t-name="base_user_role_profile.SwitchProfileMenu" owl="1">
+        <Dropdown
+            t-if="profiles.length"
+            class="'o_switch_profile_menu d-none d-md-block pe-0'"
+            togglerClass="'py-1 py-lg-0'"
+        >
+            <t t-set-slot="toggler">
+                <span class="oe_topbar_name text-truncate">
+                    <t t-esc="currentProfile[1]" />
+                </span>
+            </t>
+            <t t-foreach="profiles" t-as="profile" t-key="profile[0]">
+                <DropdownItem
+                    class="profile[0] === currentProfile[0] ? 'active' : ''"
+                    onSelected="() => this.changeProfile(profile[0])"
+                >
+                    <t t-esc="profile[1]" />
+                </DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

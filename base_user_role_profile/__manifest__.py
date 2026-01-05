@@ -7,16 +7,20 @@
     "author": "Akretion, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "website": "https://github.com/OCA/server-backend",
+    "maintainers": ["nayatec"],
     "depends": ["base_user_role", "web"],
     "post_init_hook": "post_init_hook",
     "data": [
-        "data/data.xml",
+        "data/res_users_profile_data.xml",
         "security/ir.model.access.csv",
-        "views/user.xml",
-        "views/role.xml",
-        "views/profile.xml",
-        "views/assets.xml",
+        "views/res_users_views.xml",
+        "views/res_users_profile_views.xml",
+        "views/res_users_role_views.xml",
     ],
-    "qweb": ["static/src/xml/templates.xml"],
+    "assets": {
+        "web.assets_backend": [
+            "base_user_role_profile/static/src/**/*",
+        ],
+    },
     "installable": True,
 }
